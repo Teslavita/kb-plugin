@@ -33,6 +33,10 @@ codex plugin marketplace add Teslavita/kb-plugin
 
 В Codex: `/plugins` → установить `teslavita-kb`, начать новую сессию. Если вход не предложен сам: `codex mcp login teslavita-kb`. Codex обновляет плагины сам при каждом запуске; вручную — `codex plugin marketplace upgrade teslavita`.
 
+## Как мы работаем (плагин teslavita-process)
+
+Второй плагин каталога: скилл с правилами команды. Установка, промт для Claude и состав — в [plugins/teslavita-process/README.md](plugins/teslavita-process/README.md).
+
 ## Выпуск новой версии
 
 Запустите `scripts/set-version.sh 0.5.3` (своё число): оно меняет версию во всех пяти местах — `version` в `plugins/teslavita-kb/.claude-plugin/plugin.json` и `.codex-plugin/plugin.json`, два заголовка `X-Teslavita-Plugin` в `.mcp.json` и `plugin=` в `bin/kb-headers` — и проверяет, что число везде одно. Без аргумента скрипт только проверяет. База знаний читает версию из `plugin.json` этого репозитория и сравнивает с заголовком, который шлёт установленный плагин: если в каком-то месте число осталось старым, база говорит «вышло обновление» тем, у кого плагин уже свежий.

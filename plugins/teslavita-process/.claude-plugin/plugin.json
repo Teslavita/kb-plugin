@@ -1,0 +1,8 @@
+{
+  "name": "teslavita-process",
+  "version": "1.0.0",
+  "description": "Как команда Tesla Vita работает: Linear, база знаний, код и релизы, дизайн, Telegram, принципы",
+  "author": {
+    "name": "Tesla Vita"
+  }
+}
