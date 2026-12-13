@@ -33,6 +33,23 @@ codex plugin marketplace add Teslavita/kb-plugin
 
 В Codex: `/plugins` → установить `teslavita-kb`, начать новую сессию. Если вход не предложен сам: `codex mcp login teslavita-kb`. Codex обновляет плагины сам при каждом запуске; вручную — `codex plugin marketplace upgrade teslavita`.
 
+## Как мы работаем (скилл teslavita-process)
+
+Второй плагин этого же каталога, `teslavita-process`: один скилл с правилами команды (кто что решает, как читать задачу в Linear и базе знаний, когда задача сделана, PR и релизы, дизайн, Telegram). Claude сам читает его перед задачей Tesla Vita. Цифр маркетингового плана, расчётов бинара, ключей и адресов серверов в нём нет и не должно быть: это ссылки на документы, а не сами данные.
+
+Claude Code (каталог `teslavita` уже добавлен, если стоит плагин базы):
+
+```bash
+claude plugin marketplace add Teslavita/kb-plugin   # если ещё не добавлен
+claude plugin install teslavita-process@teslavita
+```
+
+Codex: `/plugins` → установить `teslavita-process`.
+
+claude.ai (веб и приложение, в том числе проекты): скачать папку `plugins/teslavita-process/skills/teslavita-process`, упаковать в zip (в архиве — папка с `SKILL.md`) и загрузить: Настройки → Возможности (Capabilities) → Скиллы → «Загрузить скилл».
+
+Правка правил: меняем `plugins/teslavita-process/skills/teslavita-process/SKILL.md` через PR и поднимаем `version` в двух `plugin.json` этого плагина. Обновление у себя: `claude plugin marketplace update teslavita && claude plugin update teslavita-process@teslavita`; в claude.ai загрузить zip заново.
+
 ## Выпуск новой версии
 
 Запустите `scripts/set-version.sh 0.5.3` (своё число): оно меняет версию во всех пяти местах — `version` в `plugins/teslavita-kb/.claude-plugin/plugin.json` и `.codex-plugin/plugin.json`, два заголовка `X-Teslavita-Plugin` в `.mcp.json` и `plugin=` в `bin/kb-headers` — и проверяет, что число везде одно. Без аргумента скрипт только проверяет. База знаний читает версию из `plugin.json` этого репозитория и сравнивает с заголовком, который шлёт установленный плагин: если в каком-то месте число осталось старым, база говорит «вышло обновление» тем, у кого плагин уже свежий.
